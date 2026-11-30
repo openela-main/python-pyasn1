@@ -3,7 +3,7 @@
 
 Name:           python-pyasn1
 Version:        0.6.4
-Release:        1%{?dist}
+Release:        1%{?dist}.4
 Summary:        ASN.1 tools for Python
 License:        BSD-2-Clause
 Source0:        https://github.com/pyasn1/pyasn1/archive/v%{version}.tar.gz
@@ -13,6 +13,15 @@ BuildArch:      noarch
 # Revert upstream migration to pyproject.toml [project] metadata (PR#90);
 # EL9 ships setuptools too old to handle it, producing an UNKNOWN-0.0.0 wheel.
 Patch0:         0001-Revert-Package-pyasn1-with-pyproject.toml-90.patch
+# https://issues.redhat.com/browse/RHEL-296366
+# https://github.com/pyasn1/pyasn1/commit/3dee1c2719c1f56c5c6676abb65888e95f82c8a5
+Patch1:         python-pyasn1-0.6.4-CVE-2026-119194.patch
+# https://github.com/pyasn1/pyasn1/commit/73ba7b043cc7e92cb37f16f2c955bff93b0e6f6c
+Patch2:         python-pyasn1-0.6.4-CVE-2026-119196.patch
+# https://github.com/pyasn1/pyasn1/commit/4579c469eed10f8516190e88b1c488c5769b882a
+Patch3:         python-pyasn1-0.6.4-CVE-2026-119195.patch
+# https://github.com/pyasn1/pyasn1/commit/ce3ec3390784780a530047e0e77be5ff457636a4
+Patch4:         python-pyasn1-0.6.4-CVE-2026-119197.patch
 
 %description
 This is an implementation of ASN.1 types and codecs in the Python programming
@@ -90,6 +99,25 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} -m tests
 %doc docs/build/html/*
 
 %changelog
+* Sat Oct 31 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.4
+- CVE-2026-119197 python-pyasn1: pyasn1: Denial of Service via
+  quadratic complexity in binary REAL decoding
+- Resolves: RHEL-297995
+
+* Fri Oct 30 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.3
+- CVE-2026-119195 python-pyasn1: pyasn1: Denial of Service via quadratic
+  processing of fragmented ASN.1 data
+- Resolves: RHEL-296386
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.2
+- CVE-2026-119196 python-pyasn1: pyasn1: Denial of Service via constructed
+  bit string decoding
+- Resolves: RHEL-296296
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.1
+- CVE-2026-119194 python-pyasn1: pyasn1: Denial of Service via hash collisions in schemaless decoding
+- Resolves: RHEL-296366
+
 * Thu Jul 16 2026 Simon Pichugin <spichugi@redhat.com> - 0.6.4-1
 - Update to 0.6.4
 - Fixed quadratic complexity in OID/RELATIVE-OID decoders (CVE-2026-59885)
