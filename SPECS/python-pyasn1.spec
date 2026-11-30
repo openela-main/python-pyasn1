@@ -3,7 +3,7 @@
 
 Name:           python-pyasn1
 Version:        0.3.7
-Release:        6%{?dist}.2
+Release:        6%{?dist}.6
 Summary:        ASN.1 tools for Python
 License:        BSD
 Group:          System Environment/Libraries
@@ -15,6 +15,14 @@ BuildArch:      noarch
 Patch1:         0001-Backport-commit-be353d7.patch
 # https://github.com/pyasn1/pyasn1/commit/90d5e1723913d756c23709bb90feb6f9e8bf585f
 Patch2:         python-pyasn1-0.3.7-CVE-2026-59886.patch
+# https://github.com/pyasn1/pyasn1/commit/3dee1c2719c1f56c5c6676abb65888e95f82c8a5
+Patch3:         python-pyasn1-0.3.7-CVE-2026-119194.patch
+# https://github.com/pyasn1/pyasn1/commit/2d017b77bbc9b99f771d1b87cdd1338a2e7ef005
+Patch4:         python-pyasn1-0.3.7-CVE-2026-119196.patch
+# https://github.com/pyasn1/pyasn1/commit/4ce00797c594b59c1fd6b86d9ebc3ba87b7ec9f9
+Patch5:         python-pyasn1-0.3.7-CVE-2026-119195.patch
+# https://github.com/pyasn1/pyasn1/commit/fc77e579d4b0a804596d26c168f7a69efe42e1e9
+Patch6:         python-pyasn1-0.3.7-CVE-2026-119197.patch
 
 
 %description
@@ -91,6 +99,25 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} setup.py test
 %doc doc/build/html/*
 
 %changelog
+* Sat Oct 31 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.3.7-6.6
+- CVE-2026-119197 python-pyasn1: pyasn1: Denial of Service via
+  quadratic complexity in binary REAL decoding
+- Resolves: RHEL-297964
+
+* Fri Oct 30 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.3.7-6.5
+- CVE-2026-119195 python-pyasn1: pyasn1: Denial of Service via
+  quadratic processing of fragmented ASN.1 data
+- Resolves: RHEL-296404
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.3.7-6.4
+- CVE-2026-119196 python-pyasn1: pyasn1: Denial of Service via
+  constructed bit string decoding
+- Resolves: RHEL-296257
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.3.7-6.3
+- CVE-2026-119194 python-pyasn1: pyasn1: Denial of Service via hash collisions in schemaless decoding
+- Resolves: RHEL-296298
+
 * Wed Jul 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.3.7-6.2
 - Fix denial of service in Real type __float__() method
   (CVE-2026-59886)
