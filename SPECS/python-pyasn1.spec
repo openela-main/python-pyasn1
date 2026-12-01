@@ -3,12 +3,21 @@
 
 Name:           python-pyasn1
 Version:        0.6.4
-Release:        1%{?dist}
+Release:        1%{?dist}.4
 Summary:        ASN.1 tools for Python
 License:        BSD-2-Clause
 Source0:        https://github.com/pyasn1/pyasn1/archive/v%{version}.tar.gz
 Source1:        https://github.com/pyasn1/pyasn1-modules/archive/v%{modules_version}.tar.gz
 URL:            https://github.com/pyasn1/pyasn1
+# https://github.com/pyasn1/pyasn1/commit/4579c469eed10f8516190e88b1c488c5769b882a
+Patch0:         python-pyasn1-0.6.4-CVE-2026-119195.patch
+# https://github.com/pyasn1/pyasn1/commit/73ba7b043cc7e92cb37f16f2c955bff93b0e6f6c
+Patch1:         python-pyasn1-0.6.4-CVE-2026-119196.patch
+# https://issues.redhat.com/browse/RHEL-296365
+# https://github.com/pyasn1/pyasn1/commit/3dee1c2719c1f56c5c6676abb65888e95f82c8a5
+Patch2:         python-pyasn1-0.6.4-CVE-2026-119194.patch
+# https://github.com/pyasn1/pyasn1/commit/ce3ec3390784780a530047e0e77be5ff457636a4
+Patch3:         python-pyasn1-0.6.4-CVE-2026-119197.patch
 BuildArch:      noarch
 
 %description
@@ -45,6 +54,10 @@ BuildRequires:  python3-sphinx
 
 %prep
 %setup -n %{module}-%{version} -q -b1
+%patch -P 0 -p1
+%patch -P 1 -p1
+%patch -P 2 -p1
+%patch -P 3 -p1
 
 
 %generate_buildrequires
@@ -86,6 +99,25 @@ popd
 %doc docs/build/html/*
 
 %changelog
+* Wed Nov  4 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.4
+- CVE-2026-119197 python-pyasn1: pyasn1: Denial of Service via
+  quadratic complexity in binary REAL decoding
+- Resolves: RHEL-297992
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.3
+- CVE-2026-119194 python-pyasn1: pyasn1: Denial of Service via hash
+  collisions in schemaless decoding
+- Resolves: RHEL-296365
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.2
+- CVE-2026-119196 python-pyasn1: pyasn1: Denial of Service via
+  constructed bit string decoding
+- Resolves: RHEL-296293
+
+* Thu Oct 29 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 0.6.4-1.1
+- CVE-2026-119195 python-pyasn1: pyasn1: Denial of Service via quadratic processing of fragmented ASN.1 data
+- Resolves: RHEL-296342
+
 * Thu Jul 16 2026 Simon Pichugin <spichugi@redhat.com> - 0.6.4-1
 - Update to 0.6.4
 - Fixed quadratic complexity in OID/RELATIVE-OID decoders (CVE-2026-59885)
